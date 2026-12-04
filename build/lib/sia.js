@@ -615,6 +615,7 @@ class sia extends import_events.EventEmitter {
     });
     this.servertcp.listen(this.port, this.host, () => {
       this.logger && this.logger.info(`SIA Server listening on IP-Adress (TCP): ${this.host}:${this.port}`);
+      this.emit("listening", "tcpPort");
     });
   }
   /**
@@ -668,6 +669,7 @@ class sia extends import_events.EventEmitter {
       this.logger && this.logger.info(
         `SIA Server listening on IP-Adress (UDP): ${this.serverudp.address().address}:${this.serverudp.address().port}`
       );
+      this.emit("listening", "udpPort");
     });
   }
   /**
