@@ -110,6 +110,7 @@
         "loglevel": "info",
         "messagebox": true,
         "mode": "daemon",
+        "declareUsedResources": true,
         "type": "alarm",
         "compact": true,
         "connectionType": "local",

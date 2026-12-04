@@ -9,6 +9,7 @@ import * as fs from 'fs';
 import * as dp from './lib/datapoints';
 import * as siamanager from './lib/sia';
 import * as tools from './lib/tools';
+import { registerUsedResource } from './lib/usedResources';
 
 class sia extends utils.Adapter {
     private onlineCheckAvailable: boolean;
@@ -49,6 +50,11 @@ class sia extends utils.Adapter {
                 host: this.config.bind,
                 port: this.config.port,
                 logger: this.log,
+            });
+            // the same port is opened for TCP and UDP
+            this.siaclient.on('listening', (type: 'tcpPort' | 'udpPort') => {
+                const port = this.config.port;
+                void registerUsedResource(this, type, this.config.bind ? { port, bind: this.config.bind } : { port });
             });
             this.siaclient.setAccounts(accounts);
             this.siaclient.serverStartTCP();

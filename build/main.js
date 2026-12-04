@@ -26,6 +26,7 @@ var fs = __toESM(require("fs"));
 var dp = __toESM(require("./lib/datapoints"));
 var siamanager = __toESM(require("./lib/sia"));
 var tools = __toESM(require("./lib/tools"));
+var import_usedResources = require("./lib/usedResources");
 class sia extends utils.Adapter {
   onlineCheckAvailable;
   onlineCheckTimeout;
@@ -60,6 +61,10 @@ class sia extends utils.Adapter {
         host: this.config.bind,
         port: this.config.port,
         logger: this.log
+      });
+      this.siaclient.on("listening", (type) => {
+        const port = this.config.port;
+        void (0, import_usedResources.registerUsedResource)(this, type, this.config.bind ? { port, bind: this.config.bind } : { port });
       });
       this.siaclient.setAccounts(accounts);
       this.siaclient.serverStartTCP();
